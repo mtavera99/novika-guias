@@ -1,0 +1,78 @@
+import json,html,urllib.parse,os
+W=os.path.dirname(os.path.abspath(__file__)); G=json.load(open(W+'/guias.json')); O=W+'/sitio'; os.makedirs(O,exist_ok=True)
+BOT='https://emprende-dulce-bot.onrender.com'; WA='573105652478'; CORREO='mtavera99@gmail.com'; FECHA='30 de diciembre de 2026'
+wa=lambda t:'https://wa.me/%s?text=%s'%(WA,urllib.parse.quote(t))
+e=html.escape
+PRECIO={'CO':'$31.900','MX':'$149 MXN','PE':'S/ 22.90'}
+def corto(t): return t.split(':')[0].strip()
+PIDE={'nom-012-camiones-mx':'NOM-012: Pesos y Dimensiones de Camiones','helados-paletas':'Paletas Artesanales'}
+def tarjeta(g):
+    c=corto(g['titulo'])
+    return f'''<li class="guia" data-pais="{g['pais']}"{'' if g['pais']=='CO' else ' hidden'}><img src="img/{g['slug']}.jpg" alt="Portada de la guía {e(c)}" width="448" height="560" loading="lazy"><h3>{e('Pesos y Dimensiones de Camiones (NOM-012)' if g['slug'].startswith('nom-012') else c)}</h3><p class="precio">{PRECIO[g['pais']]}</p><a class="pedir" href="{e(wa('Hola, quiero información de la guía '+PIDE.get(g['slug'],c)))}">Pedir por WhatsApp</a><a class="ver" href="{BOT}/guias/{g['slug']}/muestra.pdf">Ver muestra gratis</a></li>'''
+CSS='''@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap");
+:root{--azul:#04274b;--azul2:#064a7d;--verde:#b4e60a;--verde-t:#4f7300;--gris:#4b617a;--linea:#d8e2ee;--fondo:#f4f8fc}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:500 17px/1.6 Montserrat,"Segoe UI",Arial,sans-serif;color:var(--azul);background:#fff}
+a{color:var(--azul2)}a:focus-visible,button:focus-visible{outline:3px solid var(--verde-t);outline-offset:3px;border-radius:8px}
+.caja{max-width:1140px;margin:0 auto;padding:0 22px}
+header.top{border-bottom:1px solid var(--linea)}header.top .caja{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.logo{display:flex;align-items:center;gap:10px}.logo img:first-child{height:36px;width:auto}.logo img:last-child{height:23px;width:auto}
+nav{display:flex;gap:26px}nav a{color:var(--azul);text-decoration:none;font-weight:600;font-size:15px}nav a:hover{text-decoration:underline}
+.boton{display:inline-block;background:var(--azul);color:#fff;font-weight:700;padding:15px 28px;border-radius:40px;text-decoration:none}.boton:hover{background:var(--azul2)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#fff 40%,#eaf1f9)}
+.hero .caja{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:72px}
+h1{font-weight:800;font-size:clamp(34px,4.6vw,52px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}h1 b{font-weight:800;color:#6b9a00}
+.hero p{font-size:20px;line-height:1.5;margin:20px 0 28px;max-width:32em}
+.abanico{position:relative;height:400px}.abanico img{position:absolute;height:330px;width:auto;border:4px solid #fff;border-radius:10px;box-shadow:0 18px 38px #04274b45;top:35px;left:50%}
+.abanico img:nth-child(1){transform:translateX(-96%) rotate(-8deg)}.abanico img:nth-child(2){transform:translateX(-4%) rotate(8deg)}.abanico img:nth-child(3){height:380px;top:8px;transform:translateX(-50%)}
+section{padding:64px 0}h2{font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.intro{color:var(--gris);margin-top:10px;max-width:60ch}
+.paises{display:flex;gap:8px;margin:26px 0 30px;flex-wrap:wrap}.paises button{font:700 15px Montserrat,Arial,sans-serif;color:var(--azul);background:#fff;border:2px solid var(--linea);border-radius:30px;padding:10px 22px;cursor:pointer}.paises button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.guias{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:36px 26px}
+.guia{display:flex;flex-direction:column}.guia[hidden]{display:none}.guia img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:1px solid var(--linea)}
+.guia h3{font-size:17px;line-height:1.3;font-weight:700;margin-top:14px}.precio{font-weight:800;font-size:20px;margin:4px 0 12px;flex:1}
+.pedir{background:var(--verde);color:var(--azul);font-weight:700;font-size:15px;text-align:center;padding:12px;border-radius:30px;text-decoration:none}.pedir:hover{background:#a3d100}
+.ver{text-align:center;font-weight:600;font-size:15px;padding:10px}
+.pasos{background:var(--azul);color:#fff}.pasos ol{list-style:none;counter-reset:p;padding:0;margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:34px}.pasos li{counter-increment:p}.pasos li:before{content:counter(p);display:block;font-weight:800;font-size:40px;line-height:1;color:var(--verde);margin-bottom:12px}.pasos h3{font-size:20px;margin-bottom:6px}.pasos p{color:#d5e2f0}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:56px}.dos ul{padding-left:20px;margin-top:16px}.dos li{margin:8px 0}
+.pagos dl{margin-top:16px}.pagos dt{font-weight:700}.pagos dd{margin:0 0 14px;color:var(--gris)}
+.dudas{background:var(--fondo)}details{border-bottom:1px solid var(--linea);padding:16px 0;max-width:820px}summary{font-weight:700;cursor:pointer}details p{margin-top:10px;color:var(--gris);max-width:65ch}
+footer{background:#021e3c;color:#d5e2f0;padding:46px 0;font-size:15px}footer .caja{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}footer a{color:#fff}footer strong{display:block;color:#fff;font-size:17px;margin-bottom:8px}footer p,footer li{margin:5px 0}footer ul{list-style:none;padding:0}
+main.texto{max-width:760px;margin:0 auto;padding:52px 22px 76px}main.texto h1{font-size:clamp(30px,4.4vw,42px)}main.texto h2{font-size:22px;margin:34px 0 8px}main.texto p,main.texto li{max-width:66ch;margin:10px 0}.fecha{color:var(--gris);font-size:15px}
+@media(max-width:820px){nav{display:none}.hero .caja,.dos,footer .caja{grid-template-columns:1fr}.hero .caja{padding-top:40px;padding-bottom:36px;gap:20px}.hero p{font-size:18px}.abanico{height:300px}.abanico img{height:230px}.abanico img:nth-child(3){height:270px}.pasos ol{grid-template-columns:1fr;gap:26px}section{padding:46px 0}.guias{grid-template-columns:1fr 1fr;gap:28px 14px}.guia h3{font-size:15px}.pedir{font-size:14px;padding:11px 6px}.dos{gap:38px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+'''
+open(O+'/estilo.css','w').write(CSS)
+CAB='''<header class="top"><div class="caja"><a class="logo" href="./" aria-label="Novika, inicio"><img src="img/icono.png" alt=""><img src="img/nombre.png" alt="Novika"></a><nav aria-label="Principal"><a href="./#guias">Guías</a><a href="./#como">Cómo funciona</a><a href="./#pagos">Medios de pago</a><a href="entregas-y-devoluciones.html">Entregas y devoluciones</a></nav></div></header>'''
+PIE=f'''<footer id="contacto"><div class="caja"><div><strong>Novika</strong><p>Guías y kits digitales en PDF. Vendemos desde Colombia por internet; no tenemos tienda física ni enviamos paquetes.</p></div><div><strong>Contacto</strong><p>WhatsApp: <a href="{wa('Hola, necesito ayuda')}">+57 310 565 2478</a></p><p>Correo: <a href="mailto:{CORREO}">{CORREO}</a></p></div><div><strong>Políticas</strong><ul><li><a href="terminos.html">Términos y condiciones</a></li><li><a href="entregas-y-devoluciones.html">Entregas y devoluciones</a></li><li><a href="privacidad.html">Privacidad</a></li></ul></div></div></footer>'''
+def pag(arch,tit,desc,cuerpo):
+    open(f'{O}/{arch}','w').write(f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{tit}</title><meta name="description" content="{desc}"><link rel="icon" href="img/icono.png"><link rel="stylesheet" href="estilo.css"></head><body>{CAB}{cuerpo}{PIE}</body></html>''')
+pag('index.html','Novika: guías en PDF para aprender un oficio o montar tu negocio','Guías ilustradas en PDF de cocina, campo, reparación y construcción. Te llegan por WhatsApp.',f'''<main>
+<div class="hero"><div class="caja"><div><h1>Aprende un oficio o <b>monta tu negocio</b></h1><p>Guías ilustradas en PDF, con pasos, medidas y costos. Las pides y las recibes por WhatsApp, y puedes ver una muestra gratis antes de pagar.</p><a class="boton" href="#guias">Ver las guías</a></div><div class="abanico" aria-hidden="true"><img src="img/apicultura.jpg" alt=""><img src="img/soldadoras-inverter.jpg" alt=""><img src="img/arepas-negocio.jpg" alt=""></div></div></div>
+<section id="guias"><div class="caja"><h2>Elige tu país y tu guía</h2><p class="intro">Cada país tiene sus propias ediciones y se paga en su moneda. Estas son algunas; por WhatsApp te contamos cuáles más hay.</p><div class="paises" role="group" aria-label="País"><button type="button" data-p="CO" aria-pressed="true">Colombia</button><button type="button" data-p="MX" aria-pressed="false">México</button><button type="button" data-p="PE" aria-pressed="false">Perú</button></div><ul class="guias">{''.join(map(tarjeta,G))}</ul></div></section>
+<section class="pasos" id="como"><div class="caja"><h2>Así recibes tu guía</h2><ol><li><h3>Escríbenos</h3><p>Dinos por WhatsApp cuál te interesa y te mandamos una muestra gratis en PDF.</p></li><li><h3>Paga</h3><p>Usa un medio de pago de tu país. Si pagas por transferencia, nos mandas el comprobante.</p></li><li><h3>Descárgala</h3><p>Al confirmar el pago te llega el PDF y un enlace personal en el mismo chat.</p></li></ol></div></section>
+<section><div class="caja dos"><div><h2>Qué trae cada guía</h2><ul><li>60 páginas en PDF, para leer en el celular o imprimir</li><li>49 fichas ilustradas, repartidas en 7 unidades</li><li>Pasos, medidas, errores comunes y costos de ejemplo</li><li>Un solo pago, sin mensualidades</li></ul></div><div class="pagos" id="pagos"><h2>Medios de pago</h2><dl><dt>Colombia</dt><dd>Nequi, Daviplata, Llave (Bre-B), tarjeta y PSE</dd><dt>México</dt><dd>Transferencia SPEI, OXXO y tarjeta</dd><dt>Perú</dt><dd>Yape y tarjeta</dd><dt>Otros países</dt><dd>Tarjeta o PayPal</dd></dl></div></div></section>
+<section class="dudas"><div class="caja"><h2>Preguntas frecuentes</h2><details><summary>¿Me llega un libro impreso?</summary><p>No. Es un archivo PDF. Lo recibes por WhatsApp y, si quieres, lo puedes imprimir.</p></details><details><summary>¿Cuánto se demora en llegar?</summary><p>Normalmente unos minutos después de confirmar el pago. Con OXXO puede tardar hasta un día hábil, si hace falta esperar la confirmación.</p></details><details><summary>¿Y si el archivo no abre?</summary><p>Escríbenos por WhatsApp y te lo enviamos otra vez, sin costo.</p></details><details><summary>¿Dan certificado o asesoría?</summary><p>No. Son guías de estudio y consulta. No reemplazan un título, una licencia ni la asesoría de un profesional.</p></details></div></section>
+</main><script>document.querySelectorAll('.paises button').forEach(function(b){{b.onclick=function(){{document.querySelectorAll('.paises button').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});document.querySelectorAll('.guia').forEach(function(g){{g.hidden=g.dataset.pais!==b.dataset.p}})}}}});</script>''')
+pag('terminos.html','Términos y condiciones | Novika','Condiciones de compra y uso de las guías digitales de Novika.',f'''<main class="texto"><h1>Términos y condiciones</h1><p class="fecha">Última actualización: {FECHA}</p>
+<p>Estas condiciones aplican a las compras que haces a Novika por WhatsApp o por los enlaces de pago que te enviamos.</p>
+<h2>Quién vende</h2><p>Novika, negocio de venta de guías y kits digitales que opera desde Colombia. Nos encuentras en el WhatsApp +57 310 565 2478 y en {CORREO}.</p>
+<h2>Qué compras</h2><p>Un archivo digital en PDF y, en algunos kits, también en Word. No es un producto físico. Antes de pagar puedes pedir una muestra gratis para ver cómo es.</p>
+<h2>Precio y pago</h2><p>El precio es el que te confirmamos en el chat, en la moneda de tu país o en dólares, y se paga una sola vez. No hacemos cobros automáticos ni mensualidades. Los pagos con tarjeta, Yape, OXXO o PayPal los procesan plataformas de pago; nosotros no vemos ni guardamos los datos de tu tarjeta.</p>
+<h2>Uso permitido</h2><p>La compra es para tu uso personal o el de tu propio negocio. Puedes imprimir la guía para ti. No puedes revenderla, publicarla ni compartir tu enlace de descarga.</p>
+<h2>Alcance de la información</h2><p>Las guías son material de estudio y consulta. Los costos y ganancias que aparecen son ejemplos y no garantizan un resultado. Verifica las normas vigentes de tu país y consulta a un profesional cuando el trabajo lo exija, sobre todo en electricidad, estructuras, salud y temas legales.</p>
+<h2>Entregas y devoluciones</h2><p>Están explicadas en <a href="entregas-y-devoluciones.html">Entregas y devoluciones</a>.</p>
+<h2>Cambios</h2><p>Si cambiamos estas condiciones, publicaremos la nueva versión aquí con su fecha. A tu compra le aplican las que estaban vigentes cuando pagaste.</p></main>''')
+pag('entregas-y-devoluciones.html','Entregas y devoluciones | Novika','Cómo y cuándo recibes tu guía, y qué pasa si hay un problema.',f'''<main class="texto"><h1>Entregas y devoluciones</h1><p class="fecha">Última actualización: {FECHA}</p>
+<h2>Cómo recibes tu compra</h2><p>Te enviamos el PDF y un enlace personal de descarga al mismo WhatsApp desde donde nos escribiste. No hacemos envíos físicos y la entrega no tiene costo.</p>
+<h2>Cuánto se demora</h2><p>Normalmente llega unos minutos después de confirmar el pago. Si el pago necesita revisión manual o es en efectivo, puede tardar hasta un día hábil.</p>
+<h2>Devoluciones</h2><p>Como es un producto digital que recibes completo de inmediato, no hacemos devoluciones de dinero por cambio de opinión después de entregarlo. Por eso te ofrecemos una muestra gratis antes de pagar.</p>
+<h2>Si algo sale mal</h2><p>Escríbenos y lo solucionamos sin costo si:</p><ul><li>el archivo no abre o llegó dañado;</li><li>recibiste una guía distinta a la que compraste;</li><li>pagaste y no te llegó;</li><li>perdiste el archivo o el enlace.</li></ul><p>Si te cobraron dos veces o pagaste de más, mándanos los comprobantes para revisarlo.</p>
+<h2>Cómo pedir ayuda</h2><p>Por WhatsApp al <a href="{wa('Hola, tengo un problema con mi compra')}">+57 310 565 2478</a> o al correo <a href="mailto:{CORREO}">{CORREO}</a>. Cuéntanos qué guía compraste y desde qué número.</p>
+<p>Esta política no limita los derechos que te da la ley de tu país.</p></main>''')
+pag('privacidad.html','Privacidad | Novika','Qué datos usa Novika y para qué.',f'''<main class="texto"><h1>Privacidad</h1><p class="fecha">Última actualización: {FECHA}</p>
+<h2>Qué datos recibimos</h2><p>Tu número y nombre de WhatsApp, los mensajes, audios e imágenes que nos envías, y el comprobante de pago. Si llegas desde un anuncio, también sabemos cuál fue.</p>
+<h2>Para qué los usamos</h2><ul><li>Responderte y entregarte lo que compraste.</li><li>Confirmar los pagos y evitar fraudes.</li><li>Darte soporte y recordarte una compra que dejaste pendiente.</li><li>Medir qué anuncios funcionan.</li></ul>
+<h2>Con quién se comparten</h2><p>Con los servicios que nos ayudan a funcionar: WhatsApp y Meta, las plataformas de pago, el servidor donde se guarda la información y las herramientas de inteligencia artificial que usamos para responder mensajes y leer comprobantes. No vendemos tus datos.</p>
+<h2>Respuestas automáticas</h2><p>Parte de la atención por WhatsApp es automática. Si prefieres hablar con una persona, pídelo en el chat.</p>
+<h2>Tus derechos</h2><p>Puedes pedir que te mostremos, corrijamos o borremos tus datos, o que no te escribamos más. Escríbenos a <a href="mailto:{CORREO}">{CORREO}</a> o al WhatsApp +57 310 565 2478.</p></main>''')
